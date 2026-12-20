@@ -1,5 +1,5 @@
 version: 2.12.1
-apkFileName: IPTV-Player-1.5.6-armv8-mobile.apk
+apkFileName: IPTV-Player-1.5.6-armv7-tv.apk
 usesFramework:
   ids:
   - 1

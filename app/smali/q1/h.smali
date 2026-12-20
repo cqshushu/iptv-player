@@ -397,7 +397,7 @@
 
     .line 56
     :cond_d4
-    const-string v0, "armv8-mobile"
+    const-string v0, "armv7-tv"
 
     invoke-static {v3, v0}, Lq1/h;->find(Ljava/util/ArrayList;Ljava/lang/String;)Lorg/json/JSONObject;
 

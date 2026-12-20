@@ -543,7 +543,7 @@
 
     if-eqz p1, :cond_18
 
-    const-string v8, "\u5f53\u524d\u7248\u672c v1.5.6 (armv8-mobile)"
+    const-string v8, "\u5f53\u524d\u7248\u672c v1.5.6 (armv7-tv)"
 
     invoke-virtual {p1, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
