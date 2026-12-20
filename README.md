@@ -34,6 +34,8 @@ App 内置了更新清单地址：
 https://api.github.com/repos/cqshushu/iptv-player/releases/latest
 ```
 
+检查更新时会对 GitHub 前缀代理与直连并发竞速，优先采用最快有效响应；APK 和内置服务端源码下载按加速线路依次回退，最后直连。非 GitHub 自定义更新地址仍直接访问。
+
 它读取最新 Release 的 `tag_name` 作为版本号（自动去掉开头的 `v`），并从附件里按设备类型挑 APK：TV 端选文件名含 `-tv` 的，手机端选含 `-mobile` 的。因此**每次发版务必：**
 
 1. tag 用 `v<版本号>`，如 `v1.5.3`，且版本号要比上一个大；
@@ -42,13 +44,13 @@ https://api.github.com/repos/cqshushu/iptv-player/releases/latest
 
 ## 源码构建
 
-需要 JDK 21 与 Android SDK（compileSdk 34），在工程根目录执行：
+当前工程由 v1.5.6 `armv8-mobile` APK 反编译恢复，需要 JDK 与 Apktool 2.12.1，在工程根目录执行：
 
 ```bash
-./gradlew :app:assembleRelease
+java -jar /path/to/apktool.jar build app --output app/build/outputs/apk/release/IPTV-Player-1.5.6-armv8-mobile-unsigned.apk
 ```
 
-产物在 `app/build/outputs/apk/release/`。内置服务端的打包/热更新说明见开发文档。
+产物为未签名包，安装前需使用自己的签名完成 APK 签名；新签名不能直接覆盖安装原签名版本。内置服务端的打包/热更新说明见开发文档。
 
 ## 声明
 
